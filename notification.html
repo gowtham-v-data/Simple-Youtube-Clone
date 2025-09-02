@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone - Notifications</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .notification-container {
+            padding: 20px;
+            max-width: 800px;
+            margin-left: 200px;
+        }
+        
+        .notification-card {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            align-items: center;
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .notification-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .notification-card img.thumbnail {
+            width: 120px;
+            height: 70px;
+            border-radius: 6px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .notification-info h3 {
+            font-size: 15px;
+            margin: 0;
+        }
+        
+        .notification-info p {
+            font-size: 13px;
+            margin: 4px 0;
+            color: #555;
+        }
+        
+        .time {
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="flex-div">
+        <div class="nav-left flex-div ">
+            <img src="images/menu.png" class="menu-icon" alt="">
+            <img class="youtube-logo" src="https://tse1.mm.bing.net/th/id/OIP.ey7r4wZq957CZtXxfBrQVwHaFR?rs=1&pid=ImgDetMain&o=7&rm=3" class="logo" alt="">
+        </div>
+        <div class="nav-middle flex-div">
+            <div class="search-box flex-div">
+                <input type="type" placeholder="Search">
+                <img src="images/search.png" alt="">
+            </div>
+            <img src="images/voice-search.png" class="mic-icon" id="voice-search-btn">
+        </div>
+        <div class="nav-right flex-div">
+            <img src="images/upload.png" alt="">
+            <img src="images/more.png" alt="">
+            <a href="notification.html"><img src="images/notification.png" alt=""></a>
+            <a href="signup.html" id="signup-link"><button class="signup-btn" id="signup-btn">Signup</button></a>
+        </div>
+    </nav>
+    <div class="side-bar">
+        <div class="shortcut-links">
+            <a href="index.html"><img src="images/home.png" alt="">
+                <p>Home</p>
+            </a>
+            <a href="explore.html"><img src="images/explore.png" alt="">
+                <p>Explore</p>
+            </a>
+            <a href="subscription.html"><img src="images/subscriprion.png" alt="">
+                <p>Subscription</p>
+            </a>
+            <a href="library.html"><img src="images/library.png" alt="">
+                <p>Library</p>
+            </a>
+            <a href=""><img src="images/history.png" alt="">
+                <p>History</p>
+            </a>
+            <a href=""><img src="images/playlist.png" alt="">
+                <p>Playlist</p>
+            </a>
+            <a href=""><img src="images/messages.png" alt="">
+                <p>Message</p>
+            </a>
+            <a href=""><img src="images/show-more.png" alt="">
+                <p>Show More</p>
+            </a>
+            <hr>
+        </div>
+        <div class="subscribed-list">
+            <h3>SUBSCRIBED</h3>
+            <a href=""><img src="images/Jack.png" alt="">
+                <p>Jack Nicholson</p>
+            </a>
+            <a href=""><img src="images/simon.png" alt="">
+                <p>JSimon Baker</p>
+            </a>
+            <a href=""><img src="images/tom.png" alt="">
+                <p>Tom Hardy</p>
+            </a>
+            <a href=""><img src="images/megan.png" alt="">
+                <p>Megan Ryen</p>
+            </a>
+            <a href=""><img src="images/cameron.png" alt="">
+                <p>Cameron Diaz</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notification-list">
+    </div>
+
+        <script type="module">
+            import { notifications } from './notificationData.js';
+            const container = document.getElementById('notification-list');
+            container.innerHTML = notifications.map(n => `
+                <div class="notification-card">
+                    <img src="${n.thumbnail}" class="thumbnail" alt="">
+                    <div class="notification-info">
+                        <h3>${n.title}</h3>
+                        <p>${n.channel}</p>
+                        <span class="time">${n.time}</span>
+                    </div>
+                </div>
+            `).join('');
+        </script>
+</body>
+
+</html>
